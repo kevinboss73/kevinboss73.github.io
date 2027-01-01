@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 新手村 EP.09｜90 元那包，真的比較便宜嗎？</title>
+<meta name="description" content="輸入兩種包裝的重量與價格，試算每 10 公克的價格，再把提示詞貼給 Claude。">
+<link rel="canonical" href="https://kevinboss73.github.io/claude/ep09/">
+<meta property="og:title" content="Claude 新手村 EP.09｜互動單價計算器＋Claude 提示詞">
+<meta property="og:description" content="幫 Money 挑雞肉乾。原價選哪包？小包買一送一，答案會變嗎？">
+<meta property="og:image" content="https://kevinboss73.github.io/claude/ep09/money.jpg">
+<meta property="og:image:width" content="1080"><meta property="og:image:height" content="640">
+<meta property="og:url" content="https://kevinboss73.github.io/claude/ep09/"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="尼克的AI生活實驗室">
+<meta name="theme-color" content="#075646"><style>:root{--ink:#1c302a;--g:#005447;--paper:#fffcf3;--y:#ffca4c;--red:#b7371c}
+*{box-sizing:border-box}body{margin:0;background:#faf1db;color:var(--ink);font:17px/1.65 "PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:1040px;padding:22px 24px;margin:auto}header,.bar,.answers,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:15px;font-weight:bold;color:var(--g);border-bottom:2px solid;padding-bottom:13px}header span{background:var(--g);color:white;padding:3px 12px;border-radius:7px}
+h1{font-size:clamp(32px,4vw,47px);line-height:1.27;margin:12px 0}h1 span{color:var(--red)}p{margin:8px 0}h2{font-size:21px;line-height:1.4;color:var(--g);margin:0 0 12px}.bar h2{margin:0}
+.layout{display:grid;grid-template-columns:.93fr 1.07fr;gap:28px;margin-top:24px}section{min-width:0}article{padding:21px;border:2px solid var(--g);border-radius:19px;background:var(--paper);box-shadow:4px 4px var(--g);margin:0 4px 24px 0}
+figure{margin:0 0 20px}img{width:100%;display:block;height:auto;border-radius:16px;margin-top:18px}small,footer{font-size:14px;color:#435e54}footer{text-align:center;padding-bottom:25px}button,input{font:inherit;color:var(--g);font-weight:650;border:1.6px solid var(--g);border-radius:12px;min-height:46px;padding:8px 13px;background:white;min-width:0}
+button,summary,a{touch-action:manipulation;cursor:pointer}button{font-size:16px}button:hover{background:#ffedbb}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #de552a;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+#reset{padding:5px 12px;font-size:14px;min-height:40px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px 15px;margin:16px 0 12px}input{display:block;width:100%;font-size:21px;line-height:1.35;margin-top:4px;height:51px;appearance:none;-webkit-appearance:none}label{font-size:16px;font-weight:bold;min-width:0}input:invalid{border-color:var(--red)}
+.answers{margin:14px 0;padding:16px 10px;background:var(--g);color:white;border-radius:13px;text-align:center}.answers>div{flex:1}.answers>div+div{border-left:1px solid #ffffff61}
+.answers b{display:block;color:var(--y);font:bold 40px/1.15 Arial,sans-serif;letter-spacing:.4px}.answers i{font-size:14px;font-weight:bold;font-style:normal;display:block}.answers i:empty{display:none}.answers[hidden],[hidden]{display:none!important}
+summary,a{color:var(--g);font-weight:bold}summary{padding:3px 0}#math{white-space:pre-line;margin:8px 0;font-size:16px}#err{font-weight:bold;color:var(--red)}
+#prompt{white-space:pre-line;background:#f6efdb;padding:14px;border-radius:12px;user-select:text;-webkit-user-select:text;font-size:16px}
+#copy{background:var(--y);width:100%;font-size:17px;margin-top:6px}output{color:var(--g);display:block;font-weight:bold;margin-top:10px}output:empty{margin:0}
+nav{justify-content:flex-start;flex-wrap:wrap;margin-top:12px}nav button{flex:1}button[aria-pressed=true]{background:var(--g);color:white}a{text-underline-offset:4px}.download{text-align:center;margin:12px auto 2px;font-size:15px}.intro{order:0}.calculator{order:1;grid-row:1/3;grid-column:2}.exercise{align-self:start;order:2}
+@media(max-width:765px){main{padding:16px;max-width:560px}.layout{display:flex;flex-direction:column;gap:0;margin-top:12px}h1{font-size:32px}h1 br{display:none}h1 span{display:inline-block}figure{margin:0 0 16px}figcaption{font-size:16px}img{margin:14px 0}.intro img{display:none}.exercise img{display:block}article{padding:16px}header{font-size:14px}header span{padding:3px 6px}label{font-size:15px}form{gap:10px}.answers b{font-size:34px}.bar h2{font-size:20px}nav button{padding:8px 6px}input{padding:8px}h2{font-size:20px}}
+@media(min-width:766px){.exercise img{display:none}.layout{grid-template-rows:min-content 1fr}}
+@media(max-width:370px){main{padding:12px}article{padding:12px}header{font-size:12px}label{font-size:14px}input{font-size:18px;padding:5px}.bar h2{font-size:18px}#reset{padding:4px 8px}.answers b{font-size:29px}}
+
+
+#offer{display:flex;gap:7px;align-items:center;margin:13px 0 9px}#offer button{flex:1;padding:6px 3px}#offer button[aria-pressed=true]::before{content:'✓ '}
+#due{background:var(--y);font-size:21px;font-weight:bold;text-align:center;padding:9px;border-radius:0 0 13px 13px}.answers{margin:14px 0 0;border-radius:13px 13px 0 0;padding:13px 4px}.answers b{font-size:clamp(20px,6vw,32px);letter-spacing:0;overflow-wrap:anywhere}.answers span{font-size:15px}details{margin-top:8px}
+#ask{color:var(--g);font-weight:bold}#follow{width:100%;margin-top:8px}#prompt{margin-top:10px}#math{overflow-wrap:anywhere}
+@media(max-width:390px){#offer button{font-size:15px}#due{font-size:18px}.answers b{font-size:20px}.answers span{font-size:13px}#offer strong{font-size:14px}}
+</style></head><body><main>
+<header>尼克的AI生活實驗室 <span>Claude 新手村 · EP.09</span></header>
+<div class="layout"><section class="intro"><figure>
+<h1>90 元那包，<br><span>真的比較便宜嗎？</span></h1>
+<figcaption>🐩 尼克欠 Money 兩包雞肉乾。先看原價，再點「買一送一」，看看每 10 公克的價格差多少。</figcaption>
+<img src="money.jpg" width="1080" height="640" alt="Money 問價、發現買一送一、趴著歪頭看著贈品。"></figure></section>
+<section class="calculator"><article><div class="bar"><h2>互動單價計算器</h2><button id="reset">重設範例</button></div>
+<form id="bill" onsubmit="return false">
+
+<label>小包重量（公克）<input required type="number" inputmode="numeric" id="a" min="1" max="99999" value="60"></label>
+<label>小包售價（元）<input required type="number" inputmode="numeric" id="b" min="1" max="99999" value="90"></label>
+<label>大包重量（公克）<input required type="number" inputmode="numeric" id="c" min="1" max="99999" value="100"></label>
+<label>大包售價（元）<input required type="number" inputmode="numeric" id="d" min="1" max="99999" value="120"></label>
+
+</form>
+<div id="offer" role="group" aria-label="小包優惠"><strong>小包優惠</strong><button aria-pressed="true">原價</button><button aria-pressed="false">買一送一</button></div>
+<small>小包只填一包的重量與售價。買一送一會自動加上同重量的贈品。</small>
+<div aria-live="polite" aria-atomic="true"><div id="result"><div class="answers"><div><span>小包／每 10 公克</span><b id="small"></b></div><div><span>大包／每 10 公克</span><b id="large"></b></div></div><div id="due"></div></div><p id="err"></p></div>
+<details><summary>看算式，跟 Money 對答案</summary><p id="math"></p><small>先比較實際單價，再四捨五入顯示至小數點後兩位。</small></details>
+</article><article><h2>換你問 Claude</h2><small>改動數字，提示詞也會更新。換商品時，記得把「雞肉乾」改成自己的品名。</small><p id="prompt"></p>
+<button id="copy">複製我的提示詞</button><button hidden id="follow">已問過原價？只複製追問</button><output id="status" aria-live="polite"></output>
+<p class="download"><a href="prompt.txt" download="Nick-Claude-EP09-Prompt.txt">下載兩段提示詞與算式（TXT）</a></p>
+</article></section>
+<section class="exercise"><article><h2>換你幫 Money 算一題</h2>
+<p>今天沒有買一送一。小包 60 公克特價 72 元，大包 100 公克賣 120 元。</p><p><b>哪一包的單價比較低？</b></p>
+<nav id="options" aria-label="選出單價較低的包裝"><button aria-pressed="false">小包</button><button aria-pressed="false">都一樣</button><button aria-pressed="false">大包</button></nav>
+<output id="answer" aria-live="polite"></output><img src="money.jpg" width="1080" height="640" alt="Money 問價、發現買一送一、趴著歪頭看著贈品。"></article>
+</section></div><footer>比價只在你的瀏覽器內完成，資料不會自動傳給 Claude。<br>尼克的AI行動特助</footer></main>
+<script>
+const el=id=>document.getElementById(id),form=el('bill'),btn=el('copy'),promptText=el('prompt'),offer=[...el('offer').children].slice(1);
+const follow='小包今天買一送一，贈品和原來的小包一樣重。請把贈品重量也算進去，再比一次。';
+let n=1;
+offer.forEach((b,i)=>b.onclick=()=>{n=i+1;recalc()});
+function amount(price,g){const scaled=Math.floor((2000*price+g)/(2*g));return (scaled?String(scaled/100):'不到 0.01')+' 元'}
+function recalc(){
+ offer.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i+1)));
+ const valid=form.checkValidity()&&[...form.querySelectorAll('input')].every(e=>/^\d+$/.test(e.value));
+ btn.disabled=!valid;el('follow').hidden=!valid||n===1;el('result').hidden=!valid;el('status').textContent='';
+ el('err').textContent=valid?'':'重量和售價請填 1 到 99999 的整數。';
+ if(!valid){el('math').textContent='請先填好重量和售價。';promptText.textContent='填好四格，就會產生提示詞。';return}
+ const [a,b,c,d]=['a','b','c','d'].map(id=>+el(id).value);
+ const cmp=b*c-d*a*n,x=amount(b,a*n),y=amount(d,c);
+ el('small').textContent=x;el('large').textContent=y;
+ el('due').textContent=cmp===0?'兩包單價一樣':(cmp<0?'小包':'大包')+'單價較低'+(x===y?'（依未四捨五入的價格比較）':'');
+ el('math').textContent=(n===2?'小包買一送一，'+a+' × 2 ＝ '+(a*2)+' 公克\n':'')+'小包　'+b+' ÷ '+(a*n)+' × 10 ≈ '+x+'\n大包　'+d+' ÷ '+c+' × 10 ≈ '+y;
+ promptText.textContent='同一款雞肉乾，小包 '+a+' 公克賣 '+b+' 元，大包 '+c+' 公克賣 '+d+' 元。\n\n請換算成每 10 公克多少錢，列出算式，告訴我哪包單價低。如果單價一樣，也請說明。';
+ if(n===2){const extra=document.createElement('span');extra.id='ask';extra.textContent=follow;promptText.append('\n\n',extra)}
+}
+form.addEventListener('input',recalc);form.addEventListener('change',recalc);el('reset').onclick=()=>{n=1;form.reset();recalc()};recalc();
+async function copyText(target){
+ let ok=false;
+ try{await navigator.clipboard.writeText(target.textContent);ok=true}catch{
+ const range=document.createRange();range.selectNodeContents(target);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+ try{ok=document.execCommand('copy')}catch{}
+ if(ok)sel.removeAllRanges();
+ }
+ el('status').textContent=ok?(target===promptText?'提示詞已複製，貼給 Claude 試試看。':'追問已複製，貼到剛才的對話就好。'):'請長按上方提示詞，選取後複製。';
+}
+btn.onclick=()=>copyText(promptText);el('follow').onclick=()=>copyText(el('ask'));
+const notes=['小包總價比較低，再算算看 72 元分成 6 份，每份多少？','答對了！72 ÷ 6 和 120 ÷ 10 都是 12 元。🐩 Money「我可以兩包都拿嗎？」','這次小包降價了，算算看 72 ÷ 6 跟大包的 12 元差多少。'];
+const options=[...el('options').children];options.forEach((b,i)=>b.onclick=()=>{options.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));el('answer').textContent=notes[i]});
+</script></body></html>
