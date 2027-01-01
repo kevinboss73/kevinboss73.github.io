@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 新手村 EP.05｜幫 Money 核對分工表</title>
+<meta name="description" content="用遛狗群組的兩句話，練習請 Claude 整理分工表。複製提示詞，再跟 Money 一起抓尼克的語病。">
+<link rel="canonical" href="https://kevinboss73.github.io/claude/ep05/">
+<meta property="og:title" content="Claude 新手村 EP.05｜分工表提示詞＋Money 互動練習">
+<meta property="og:description" content="我只說幫忙問，怎麼變成我要扛兩箱水？用兩句群組對話練習拆分工作，再來考考尼克。">
+<meta property="og:image" content="https://kevinboss73.github.io/claude/ep05/money.jpg">
+<meta property="og:image:width" content="1080"><meta property="og:image:height" content="640">
+<meta property="og:url" content="https://kevinboss73.github.io/claude/ep05/"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="尼克的AI生活實驗室">
+<meta name="theme-color" content="#075646"><style>
+*{box-sizing:border-box}body{margin:0;background:#f9f2de;color:#1b3028;font:17px/1.7 'PingFang TC','Microsoft JhengHei',sans-serif}main{max-width:820px;padding:24px 18px;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;color:#075646;font-weight:700;font-size:15px}header{border-bottom:2px solid;padding-bottom:10px}header span{background:#075646;color:white;border-radius:6px;padding:2px 10px;letter-spacing:1px}h1{font-size:clamp(29px,5vw,43px);line-height:1.32;margin:22px 0 12px}em{font-style:normal;color:#b43521}p{margin:8px 0}img{display:block;width:100%;margin:14px 0;border-radius:14px}section{background:#fffdf6;padding:18px 20px;border:2px solid #075646;border-radius:18px;box-shadow:4px 4px 0 #075646;margin:21px 3px 22px 0}h2{font-size:20px;line-height:1.5;margin:0 0 12px;color:#075646}b{color:#075646}button{font:inherit;font-size:16px;padding:8px 15px;border-radius:12px;background:white;border:1.5px solid #075646;color:#075646;cursor:pointer;font-weight:700;min-height:46px}button:hover{background:#fff1bf}button[aria-pressed=true],button.primary{background:#075646;color:white}button.primary:hover{background:#147764}button:focus-visible,summary:focus-visible{outline:3px solid #d75320;outline-offset:2px}div.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.row button{flex:auto}#prompt{white-space:pre-wrap;padding:14px;background:#f9f3e3;border-radius:10px;line-height:1.7}#prompt p{margin:0}#sample{border-top:1px dashed #a39772;padding-top:10px;margin-top:10px!important}.row button.gold{background:#ffcf49;color:#213a30}summary{cursor:pointer;color:#005444;font-weight:bold}details{margin-top:15px}small,footer{font-size:14px;color:#546154}footer{display:block;text-align:center;font-weight:500}output{display:block;margin-top:12px;color:#074e40;font-weight:600}output:empty{display:none}ul{padding-left:22px}li{margin:5px 0}@media(max-width:480px){body{font-size:16px}section{padding:16px 13px}main{padding:14px}button{padding:8px 9px}#options{display:grid;gap:7px}#options button{text-align:left;padding-left:16px}#prompt{padding:12px}}
+a{color:#075646;font-weight:700;text-underline-offset:4px}button,summary,a{touch-action:manipulation}.download{text-align:center;padding:8px 0 14px}#prompt{user-select:text;-webkit-user-select:text} @media(max-width:370px){header{font-size:13px;gap:4px}header span{letter-spacing:0;padding:2px 5px}}</style></head><body><main>
+<header>尼克的AI生活實驗室 <span>Claude 新手村 · EP.05</span></header>
+<h1>我只說「幫忙問」，<br><em>怎麼變我扛？</em></h1>
+<p>先拿遛狗群組的兩句話試試看。分工表交出去以前，幫 Money 看一下她到底答應了什麼。</p>
+<img width="1080" height="640" style="height:auto" src="money.jpg" alt="Money 坐在兩箱水旁抗議，接著走過河堤，最後趴在鬧鐘旁歪頭等尼克。">
+<section><h2>01　貼給 Claude，試做分工表</h2>
+<div id="prompt"><p id="base">請把以下對話整理成分工表。每個動作分開列，標明「已確認」或「待確認」。
+寫出負責人和期限，沒說的就填「未提及」。
+每一項都附上對話原句，讓我核對。</p><p id="sample">小安「紙杯我買，週五送到。」
+Money「兩箱水，我幫忙問誰能帶。」</p></div>
+<div class="row"><button class="primary" id="all">複製提示詞＋對話</button><button class="gold" id="only">只複製提示詞</button></div>
+<output id="status" aria-live="polite"></output>
+<p><small>換自己的對話時，把人名換成代號，移除地址、電話和其他個資，只留下分工需要的內容。</small></p>
+<details><summary>打開核對，兩箱水該拆成哪兩件事？</summary>
+<ul><li><b>買紙杯｜已確認</b><br>小安負責，週五送到。原話是「紙杯我買，週五送到。」</li>
+<li><b>問誰能帶兩箱水｜已確認</b><br>Money 負責，期限未提及。她說「兩箱水，我幫忙問誰能帶。」</li>
+<li><b>帶兩箱水到現場｜待確認</b><br>負責人和期限都未提及。「我幫忙問誰能帶」這句話裡，還沒有人答應帶水。</li></ul>
+<p>如果 Claude 把水分給 Money，追問它「把她答應帶水的那句話找給我看。」</p></details></section>
+<section><h2>02　換你來抓尼克的語病</h2>
+<p>尼克說「等一下帶狗散步。」</p><p><b>「確切出發時間」這格，你會怎麼填？</b></p>
+<div class="row" id="options"><button aria-pressed="false">A　五分鐘後</button><button aria-pressed="false">B　待確認</button><button aria-pressed="false">C　明天早上</button></div>
+<output id="answer" aria-live="polite"></output>
+</section><div class="download"><a href="prompt.txt" download="Nick-Claude-EP05-Prompt.txt">下載提示詞、範例對話和練習題（TXT）</a></div><footer>本集使用虛構群組對話示範。<br>尼克的AI行動特助</footer></main>
+<script>
+const get=id=>document.getElementById(id);
+async function copy(full){
+ const val=get('base').textContent+(full?'\n\n'+get('sample').textContent:'');
+ const msg=get('status');let ok=false;
+ try{await navigator.clipboard.writeText(val);ok=true}catch{
+ const range=document.createRange();range.selectNodeContents(get(full?'prompt':'base'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+ try{ok=document.execCommand('copy')}catch{}
+ if(ok)sel.removeAllRanges();
+ }
+ msg.textContent=ok?(full?'已複製，貼給 Claude 就能試。':'提示詞已複製，記得在下面加上對話。'):'已選取文字，請手動複製。'
+}
+get('all').onclick=()=>copy(true);get('only').onclick=()=>copy(false);
+const notes=['五分鐘是 Money 的願望。尼克有說幾分鐘嗎？再選一次。','答對了！原話留著「等一下」，確切時間還要問「尼克，你幾點出門？」🐩 Money「尼克，你這個『等一下』，我從昨天等到今天耶！」','Money 已經等了一天，也推不出幾點出發。回頭看那句「等一下」，再試一次。'];
+const buttons=[...get('options').children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));get('answer').textContent=notes[i]})
+</script></body></html>
