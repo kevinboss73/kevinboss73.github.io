@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 新手村 EP.06｜兩版公告到底改了哪裡？</title>
+<meta name="description" content="跟 Money 一起找出兩版公告的三處差異，複製提示詞，請 Claude 逐項比對。">
+<link rel="canonical" href="https://kevinboss73.github.io/claude/ep06/">
+<meta property="og:title" content="Claude 新手村 EP.06｜公告比對提示詞＋Money 互動練習">
+<meta property="og:description" content="東門改西門，你有看到。那句不見的話呢？跟 Money 玩找不同，帶走 Claude 比對提示詞。">
+<meta property="og:image" content="https://kevinboss73.github.io/claude/ep06/money.jpg">
+<meta property="og:image:width" content="1080"><meta property="og:image:height" content="640">
+<meta property="og:url" content="https://kevinboss73.github.io/claude/ep06/"><meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="尼克的AI生活實驗室">
+<meta name="theme-color" content="#075646"><style>
+*{box-sizing:border-box}body{margin:0;background:#f9f2de;color:#1b3028;font:17px/1.7 'PingFang TC','Microsoft JhengHei',sans-serif}main{max-width:820px;padding:24px 18px;margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;color:#075646;font-weight:700;font-size:15px}header{border-bottom:2px solid;padding-bottom:10px}header span{background:#075646;color:white;border-radius:6px;padding:2px 10px;letter-spacing:1px}h1{font-size:clamp(29px,5vw,43px);line-height:1.32;margin:22px 0 12px}em{font-style:normal;color:#b43521}p{margin:8px 0}img{display:block;width:100%;margin:14px 0;border-radius:14px}section{background:#fffdf6;padding:18px 20px;border:2px solid #075646;border-radius:18px;box-shadow:4px 4px 0 #075646;margin:21px 3px 22px 0}h2{font-size:20px;line-height:1.5;margin:0 0 12px;color:#075646}b{color:#075646}button{font:inherit;font-size:16px;padding:8px 15px;border-radius:12px;background:white;border:1.5px solid #075646;color:#075646;cursor:pointer;font-weight:700;min-height:46px}button:hover{background:#fff1bf}button[aria-pressed=true],button.primary{background:#075646;color:white}button.primary:hover{background:#147764}button:focus-visible,summary:focus-visible{outline:3px solid #d75320;outline-offset:2px}div.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.row button{flex:auto}#prompt{white-space:pre-wrap;padding:14px;background:#f9f3e3;border-radius:10px;line-height:1.7}#prompt p{margin:0}#sample{border-top:1px dashed #a39772;padding-top:10px;margin-top:10px!important}.row button.gold{background:#ffcf49;color:#213a30}summary{cursor:pointer;color:#005444;font-weight:bold}details{margin-top:15px}small,footer{font-size:14px;color:#546154}footer{display:block;text-align:center;font-weight:500}output{display:block;margin-top:12px;color:#074e40;font-weight:600}output:empty{display:none}ul{padding-left:22px}li{margin:5px 0}@media(max-width:480px){body{font-size:16px}section{padding:16px 13px}main{padding:14px}button{padding:8px 9px}#options{display:grid;gap:7px}#options button{text-align:left;padding-left:16px}#prompt{padding:12px}}
+a{color:#075646;font-weight:700;text-underline-offset:4px}button,summary,a{touch-action:manipulation}.download{text-align:center;padding:8px 0 14px}#prompt{user-select:text;-webkit-user-select:text} @media(max-width:370px){header{font-size:13px;gap:4px}header span{letter-spacing:0;padding:2px 5px}}.pair{display:grid;gap:9px;grid-template-columns:1fr 1fr}.notice{display:grid;gap:6px;background:#f6f2e8;padding:10px;border-radius:14px}.notice+div{background:#e6f4ec}.notice b{text-align:center;letter-spacing:.2em}.notice button{font-size:16px;padding:6px 3px;line-height:1.5}.notice button[data-hit]{background:#ffdc78;color:#14382d}.notice button[data-no]{background:#e1e5de;color:#465b51}.notice span{text-align:center;font-size:16px;height:46px;line-height:46px;color:#486459}#count{font-size:15px;white-space:nowrap}#reset{padding:2px 13px;font-size:14px;min-height:38px}.score{display:flex;justify-content:space-between;align-items:center;margin-top:12px}#hint{font-size:16px}#base{border-top:1px dashed #a39772;padding-top:10px!important;margin-top:10px!important}#sample{border:none;padding:0!important;margin:0!important}h1{line-height:1.37}h2{font-size:clamp(18px,4vw,21px)}@media(max-width:400px){.notice{padding:7px 5px}.notice button{font-size:14px}.pair{gap:5px}section{padding:15px 10px}main{padding:12px}header{font-size:13px}header span{letter-spacing:0}}
+</style></head><body><main>
+<header>尼克的AI生活實驗室 <span>Claude 新手村 · EP.06</span></header>
+<h1>東門？西門？<br><em>兩版公告到底改了哪裡？</em></h1>
+<p>🐩 Money「尼克，你要我跑兩趟喔？」</p>
+<img src="money.jpg" width="1080" height="640" style="height:auto" alt="Money 在東門和西門的路標前，抬爪提醒大家，最後趴著歪頭吐槽尼克。">
+<section><h2>01　先跟 Money 玩找不同</h2>
+<p>兩份遛狗公告有三處不同。點選有變動的文字，舊版、新版都能點。</p>
+<div class="pair">
+<div class="notice"><b>舊版</b><button data-i="0">早上七點</button><button data-i="1">東門集合</button><button data-i="2">下雨就取消</button></div>
+<div class="notice"><b>新版</b><button data-i="0">早上七點</button><button data-i="1">西門集合</button><button data-i="3">記得自備飲用水</button></div></div>
+<div class="score"><b id="count" aria-live="polite">找到 0 / 3 處</b><button id="reset">再玩一次</button></div>
+<output id="hint" aria-live="polite"></output></section>
+<section><h2>02　換 Claude 比對，看看誰眼尖</h2>
+<div id="prompt"><p id="sample">【舊版】早上七點，東門集合。下雨就取消。
+【新版】早上七點，西門集合。記得自備飲用水。</p><p id="base">請逐項比對兩版公告，只列出差異。分成「修改」、「新增」、「新版沒提到的」三類。每一項附上新舊原句，沒寫的地方請標示「未提及」，別自己猜。</p></div>
+<div class="row"><button id="all" class="primary">複製提示詞＋公告</button><button class="gold" id="only">只複製提示詞</button></div>
+<output id="status" aria-live="polite"></output>
+<p><small>換成自己的公告時，移除個資與機密內容，標好「舊版」跟「新版」，再加上提示詞。</small></p>
+<details><summary>打開核對三處差異</summary><ul>
+<li><b>修改</b>　「早上七點，東門集合。」改成「早上七點，西門集合。」時間沒變。</li>
+<li><b>新增</b>　「記得自備飲用水。」舊版未提及。</li>
+<li><b>新版沒提到的</b>　舊版寫了「下雨就取消。」新版未提及。</li>
+</ul></details></section>
+<section><h2>03　出門前，下雨了！</h2><p>新版沒寫「下雨就取消」。你會怎麼辦？</p>
+<div class="row" id="options"><button aria-pressed="false">A　照常舉辦</button><button aria-pressed="false">B　先問主辦人</button><button aria-pressed="false">C　一定取消</button></div>
+<output id="answer" aria-live="polite"></output></section>
+<div class="download"><a href="prompt.txt" download="Nick-Claude-EP06-Prompt.txt">下載提示詞、兩版公告和解答（TXT）</a></div>
+<footer>本集使用虛構活動公告示範。<br>尼克的AI行動特助</footer></main>
+<script>
+const get=id=>document.getElementById(id),found=new Set(),chips=[...document.querySelectorAll('[data-i]')];
+const explain=['兩版都是早上七點。這一格沒變，換個地方找找。','集合地點改了！舊版在東門，新版在西門。','細心！舊版寫了「下雨就取消」，新版沒提到。','新版多了一句「記得自備飲用水」。'];
+chips.forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{
+ const i=+b.dataset.i;
+ if(i)found.add(i);
+ for(let el of chips)if(+el.dataset.i===i){el.setAttribute(i?'data-hit':'data-no','');el.setAttribute('aria-pressed','true')}
+ get('count').textContent='找到 '+found.size+' / 3 處';
+ get('hint').textContent=explain[i]+(found.size===3?' 三處都找到了！換 Claude 試試看。':'');
+}});
+get('reset').onclick=()=>{found.clear();chips.forEach(el=>{el.removeAttribute('data-hit');el.removeAttribute('data-no');el.setAttribute('aria-pressed','false')});get('count').textContent='找到 0 / 3 處';get('hint').textContent='';chips[0].focus()};
+async function copy(full){
+ const val=(full?get('sample').textContent+'\n\n':'')+get('base').textContent;
+ const msg=get('status');let ok=false;
+ try{await navigator.clipboard.writeText(val);ok=true}catch{
+ const range=document.createRange();range.selectNodeContents(get(full?'prompt':'base'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+ try{ok=document.execCommand('copy')}catch{}
+ if(ok)sel.removeAllRanges();
+ }
+ msg.textContent=ok?(full?'已複製，貼給 Claude 就能試。':'提示詞已複製，記得加上新舊兩版。'):'已選取文字，請長按複製。'
+}
+get('all').onclick=()=>copy(true);get('only').onclick=()=>copy(false);
+const notes=['新版沒有說照常舉辦。先別急著幫 Money 穿雨衣，再選一次。','答對了！可以問「如果下雨，活動還會取消嗎？」🐩 Money「順便問尼克，他怎麼還在東門啊？」','舊版說下雨就取消，新版卻沒提到。這條還算數嗎？再試一次。'];
+const buttons=[...get('options').children];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(b===x)));get('answer').textContent=notes[i]})
+</script></body></html>
