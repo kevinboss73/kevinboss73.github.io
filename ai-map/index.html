@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>尼克的 AI 生活實驗室｜15 秒帶路動畫</title>
+<meta name="description" content="播放 15 秒帶路動畫，下載路線簡圖，複製尼克的完整 AI 提示詞。">
+<meta property="og:title" content="尼克的 AI 地圖動畫｜互動範例＋完整提示詞">
+<meta property="og:description" content="從捷運出口走到接待中心。試播 15 秒動畫，下載路線簡圖，再用提示詞做出自己的版本。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#0b0f16">
+<style>
+*{box-sizing:border-box}body{background:#0b0f16;color:#f4f7ff;font:16px/1.7 "PingFang TC","Heiti TC",sans-serif;margin:0}main{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(280px,42%) 1fr;gap:6%;align-items:center;padding:5vh 26px}figure{margin:0;min-width:0}canvas{display:block;width:100%;max-width:40vh;aspect-ratio:9/16;margin:auto;border-radius:15px;outline:1px solid #393e42}figcaption{display:flex;max-width:40vh;gap:10px;margin:20px auto 0;align-items:center}button{background:#ffe900;color:#10131c;font:inherit;font-weight:bold;border:0;border-radius:12px;padding:10px 18px;cursor:pointer}button+button,#pic{background:#202b3a;color:white}button:hover{filter:brightness(1.1)}time{margin-left:auto;font:15px monospace}small{color:#ffe900;font:700 14px Arial;letter-spacing:2px}h1{font-size:clamp(26px,3.3vw,42px);line-height:1.25;margin:12px 0 15px}p{color:#bac4d4;margin:8px 0 20px}textarea{display:block;width:100%;background:#111a26;border:1px solid #354453;border-radius:14px;color:#eef3fc;padding:18px;font:inherit;line-height:1.75;height:36vh;resize:vertical;margin-bottom:18px}output{color:#ffe900;display:block;font-size:14px;min-height:24px;margin-top:8px}section{min-width:0}#pic{margin-left:8px}@media(max-width:720px){main{display:block;padding:18px}section{margin:38px auto 0;max-width:480px}canvas,figcaption{max-width:min(100%,42vh)}textarea{height:340px}button{padding:10px 13px}}
+#saved{max-width:100%;height:auto;border-radius:14px}button{touch-action:manipulation}
+@media(max-width:390px){#pic,#copy{font-size:15px;padding:10px 11px}figcaption{gap:6px}}
+</style><main><figure><canvas width="1080" height="1920" aria-label="捷運二號出口出發，超商右轉，公園左轉，抵達接待中心"></canvas><figcaption><button id="play">播放</button><button id="again">重播</button><time id="time">00 / 15</time></figcaption></figure>
+<section><small>NICK AI LAB &nbsp; / &nbsp; 63</small><h1>把帶看路線做成動畫</h1><p>先播放 15 秒無聲示範，再下載簡圖。將簡圖和下方提示詞一起交給能寫程式的 AI，就能試做這段路線。</p>
+<textarea id="text" aria-label="可編輯的提示詞" spellcheck="false">請依我附上的路線簡圖，製作一個可以直接在瀏覽器開啟的單一 HTML 檔。所有圖形、樣式、程式都放進同一份檔案，離線也能播放。
+
+做成 9:16 直式、15 秒的帶路動畫。使用繁體中文，深色底配螢光黃路線。固定地圖和鏡頭，沿用附圖的街廓、出口和地標相對位置。路線沿著道路前進，走過的部分保留黃線。若簡圖和文字有出入，先問我確認。
+
+出發時面向畫面上方。從捷運 2 號出口直走，到超商右轉，走到公園左轉，最後抵達接待中心。左右以行人面向為準。
+
+0 至 4 秒｜標出捷運 2 號出口，黃線走到超商。
+4 至 5 秒｜停 1 秒，放大超商圖示，箭頭轉向右方。
+5 至 8.5 秒｜黃線往畫面右側走到公園。
+8.5 至 9.5 秒｜停 1 秒，放大公園圖示，箭頭轉向上方。
+9.5 至 12.25 秒｜沿路走到接待中心。
+12.25 至 15 秒｜亮起抵達標記，保留完整路線。
+
+上方顯示當下的行進指示。地標名稱別蓋住路線，畫面外提供播放、暫停、重播。這是虛構路線示範，請標明「示意」，不要推估步行時間。</textarea><button id="copy">複製提示詞</button><button id="pic">下載路線簡圖</button><output id="msg" aria-live="polite"></output><img hidden id="saved" alt="帶看路線簡圖，手機可長按儲存">
+<p>換成自己的路線時，請同步替換簡圖、地標、方向和各段秒數。先照實際走過的路核對轉彎，再錄下動畫。片長與步行時間無關。</p></section></main>
+<script>
+const cv=document.querySelector('canvas'),makeBase=()=>{let f=document.createElement("canvas");f.width=1320;f.height=1245;return f},subs=[];let g=cv.getContext("2d");
+const Y='#FFEA00',W='#F6F7FD',B='#0A0D13',C='#BFC8DF',R='#FF8064',D='#131C24',P=Math.PI,TAU=2*P,tc='"Heiti TC","PingFang TC",sans-serif'
+const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>(x=cl(x),x*x*(3-2*x)), E=(s,d=.5)=>ease((t-s)/d)
+let t=0,labels=[]
+const save=f=>{g.save();f();g.restore()},at=(x,y,f,r=0,z=1)=>save(()=>{g.translate(x,y);g.rotate(r);g.scale(z,z);f()}),alpha=(a,f)=>a>0&&save(()=>{g.globalAlpha*=cl(a);f()}),glow=(c,k,f)=>save(()=>{g.shadowColor=c;g.shadowBlur=k;f()}),dash=(a,f)=>save(()=>{g.setLineDash(a);f()})
+function paint(c,s,w){if(c){g.fillStyle=c;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke()}}
+function box(x,y,w,h,r,c,s,l){g.beginPath();g.roundRect(x,y,w,h,r);paint(c,s,l)}
+function dot(x,y,r,c,s,l){g.beginPath();g.arc(x,y,r,0,TAU);paint(c,s,l)}
+function line(p,c,w=1,f=null){g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);paint(f,c,w)}
+function arc(x,y,r,a,b,c,w){if(a===b)return;g.beginPath();g.arc(x,y,r,a,b,a>b);paint(null,c,w)}
+function txt(m,x,y,n,c=W,font=tc,align='center',weight=700,stroke=0){
+ g.textAlign=align;g.textBaseline='middle';g.font=weight+' '+n+'px '+font
+ let size=g.measureText(m),w=size.width,mat=g.getTransform(),a=mat.a,h=mat.d*n,l=mat.e+a*(x-(align=='right'?w:align=='center'?w/2:0)),r=l+w*a,b=mat.f+mat.d*y
+ if(stroke){g.lineWidth=stroke;g.strokeStyle=c;g.strokeText(m,x,y)}g.fillStyle=c;g.fillText(m,x,y)
+}
+function ring(x,y,s,r,c=Y){let a=(t-s)/.63;if(a<0||a>=1)return;alpha((1-a)**1.35,()=>{dot(x,y,r*(.5+ease(a)*.8),null,c,r*.033);dot(x,y,r*(.35+ease(a)*.7),null,c,r*.012)})}
+function star(x,y,r,c){at(x,y,()=>line([0,-r,.16*r,-.16*r,r,0,r*.16,r*.16,0,r,-r*.16,r*.16,-r,0,-r*.16,-r*.16,0,-r],null,0,c))}
+function rays(x,y,s,r,c){let a=(t-s)/.54;if(a<0||a>1)return;alpha(1-a*a,()=>{for(let k=0;k<16;k++)at(x,y,()=>line([r*(.32+a),0,r*((k%2?.72:1)+a*.55),0],c,r*.053),k*TAU/16)})}
+function pop(s,amt=1){let x=cl((t-s)/.48);return 1+amt*(1-x)**2*(3.55*x-0.56)}
+function appear(x,y,s,f,amt=1){alpha(E(s,.16),()=>at(x,y,f,0,pop(s,amt)))}
+const A='#6AE9E7',K='#0C121E',M='#364359',F='#1A2538',T='#C3D3EE',road=[234,704,234,426,638,426,638,133]
+const points=[[234,704],[234,426],[638,426],[638,133]],loc=[[114,684],[114,325],[762,325],[485,115]],names=['捷運 2 號出口','超商','公園','接待中心']
+function arrow(x,y,a,c=Y,w=1){at(x,y,()=>line([0,-19,16,17,0,10,-16,17,0,-19],B,3,c),a,w)}
+function tree(x,y,r,c='#305453'){dot(x+5,y+9,r,'#0B1521');dot(x,y,r,c,'#478079',2);arc(x,y,r*.64,P,1.52*P,'#70AF97',2.4)}
+function block(x,y,w,h,i){
+ let col=['#233247','#25364A','#283446','#243046'][i%4]
+ box(x+5,y+10,w,h,8,'#0F1925')
+ box(x,y,w,h,8,col,'#42536A',2);line([x+1,y+h-9,x+1,y+7,x+w-6,y+7],'#546581',2)
+ if(i%3)for(let j=12;j<w-9;j+=16)box(x+j,y+h-6,7,3,1,j%5?'#56637B':'#93B0AE')
+ if(w>60&&h>52){box(x+w-44,y+16,30,24,3,F,M,2);for(let j=0;j<3;j++)line([x+w-37,y+21+j*6,x+w-21,y+21+j*6],'#515D71',2)}
+}
+function streets(){
+ box(0,0,880,830,39,'#0F1826')
+ for(let x of [234,638,437,794])line([x,0,x,830],x==437||x==794?'#162232':'#24304A',x==437||x==794?28:62)
+ for(let y of [133,426,704,564,263])line([0,y,880,y],y==564||y==263?'#162232':'#24304A',y==564||y==263?26:62)
+ for(let x of [234,638])dash([12,13],()=>line([x,0,x,830],'#52617A',2.5))
+ for(let y of [133,426,704])dash([12,13],()=>line([0,y,880,y],'#52617A',2.5))
+ let i=0
+ for(let [x,w] of [[17,167],[285,118],[469,122],[689,172]])for(let [y,h] of [[14,75],[180,60],[277,101],[475,70],[586,72],[754,56]]){
+ if((x==689&&y<380)||(x==17&&y>=586)||(x==17&&y==277)||(x==469&&y<=180))continue
+ if((i++%2)==0&&w>135){block(x,y,w*.54,h,i);block(x+w*.54+10,y,w*.46-10,h-4,i+1)}
+ else block(x,y,w,h,i)
+ }
+ box(671,159,211,230,15,'#14363C','#244B47',3)
+ line([673,357,744,292,744,248,871,192],'#255556',13)
+ for(let [x,y,r] of [[712,212,22],[753,202,15],[811,251,19],[844,275,18],[842,351,15],[300,264,12],[335,265,11],[581,256,10],[47,572,11],[151,561,12],[828,570,9],[858,566,12],[102,210,18],[410,632,11],[510,235,11],[537,235,13],[382,103,9],[41,260,13],[71,260,12]])tree(x,y,r)
+ for(let [x,y] of points)for(let i=0;i<4;i++)at(x,y,()=>{for(let j=-2;j<=2;j++)box(35,j*10-2.5,13,5,1,'#758299')},i*P/2)
+ for(let [x,y,r,c] of [[373,151,0,'#566C8A'],[216,238,1.57,'#8F6654'],[543,687,0,'#557881'],[665,539,P/2,'#42667B'],[366,446,P,'#566C8A'],[247,791,P/2,'#7193A0']])at(x,y,()=>{box(-19,-9,38,18,5,c,B,1.6);box(-10,-7,19,14,2,B);box(-5,-7,10,14,1,c);dot(17,-5,2,W);dot(17,5,2,W)},r)
+}
+function landmark(k,c){
+ if(k===0){
+ box(-42,-47,84,78,19,c)
+ box(-32,-27,64,33,7,K);line([0,-26,0,6],c,4);box(-14,-40,28,6,2,B)
+ for(let a of [-1,1]){dot(a*24,18,6,B);line([a*23,30,a*36,45],c,7)}line([-28,39,28,39],c,4)
+ }else if(k===1){
+ box(-42,-24,84,63,4,K,c,6);box(-29,5,29,34,2,c);box(11,6,20,19,2,c);line([-49,43,49,43],c,5)
+ line([-50,-14,-39,-40,39,-40,50,-14,-50,-14],c,4,c)
+ for(let j=-2;j<=2;j++){box(j*20-10,-16,20,18,8,j%2===0?c:K,c,2);if(j%2)line([j*16,-39,j*20,-15],K,12)}
+ }else if(k===2){
+ line([-48,41,48,41],c,5)
+ for(let [x,y,r] of [[21,-3,25],[-17,-14,31]]){line([x,y,x,38],c,6);dot(x,y,r,c,K,4);line([x,y+28,x,y-8],K,4);line([x,y+10,x-11,y-2],K,4)}
+ }else{
+ box(-40,-21,79,63,1,c);box(-24,-42,47,84,1,c,K,4);box(-7,19,14,25,1,K)
+ for(let j=-1;j<=1;j++)for(let i=0;i<4;i++)box(j*10-3,-33+i*13,6,7,1,B)
+ for(let a of [-1,1])for(let j=0;j<3;j++)box(32*a-3,-10+j*14,6,8,1,K)
+ line([-48,44,48,44],c,5)
+ }
+}
+const flow=(x)=>{x=cl(x);return x<.12?x*x/.2112:x>.88?1-(1-x)**2/.2112:(x-.06)/.88}
+function walk(time){return 278*flow((time-.9)/3.1)+404*flow((time-5)/3.5)+293*flow((time-9.5)/2.75)}
+function path(len,angle,tip=true){
+ let x=234+Math.max(0,Math.min(404,len-278)),y=704-Math.min(len,278)-Math.max(0,len-682),trail=[234,704]
+ if(len>=278)trail.push(234,426);if(len>=682)trail.push(638,426);trail.push(x,y)
+ dash([6,19],()=>line(road,'#E6EAF89D',7))
+ if(len>.6){line(trail,K,25);glow(Y+'AB',21,()=>line(trail,Y,15));line(trail,'#FFF8A7',3)}
+ for(let [i,d] of [0,278,682,975].entries()){
+ let [xx,yy]=points[i],c=len>=d?Y:T
+ dot(xx,yy,16,K,c,5);dot(xx,yy,6,c)}
+ if(tip){let r=33+4*Math.sin(5*t);dot(x,y,r,Y+'27',Y+'AA',2);dot(x,y,26,Y,K,3);arrow(x,y,angle,W,.92)}
+}
+let base=null
+function streetBase(){
+ if(!base){base=makeBase();let ctx=g;g=base.getContext('2d');g.scale(1.5,1.5);g.beginPath();g.roundRect(0,0,880,830,39);g.clip();streets();g=ctx}
+ g.drawImage(base,0,0,880,830)
+}
+function map({len=0,ang=0,lit=-1,peak=0,on=[-1,-1,-1,-1],noLabel=false,tip=true,blind=false,ghost=false}={}){
+ glow(Y+'48',38,()=>box(0,0,880,830,39,K,Y,4))
+ streetBase();box(0,0,880,830,39,null,Y,3)
+ if(ghost)alpha(.64,()=>dash([12,15],()=>line(road,'#A7ABB6',5)))
+ if(!blind)path(len,ang,tip)
+ for(let i=0;i<4;i++){
+ let [x,y]=loc[i],c=i===lit?Y:i===3?A:W
+ let p=on[i]
+ if(p>t){dot(...points[i],12,M,C,3);continue}
+ let z=(1+peak*(i===lit?.24:0))*pop(p,.62)
+ if(i===lit)ring(x,y,p,96,Y)
+ alpha(E(p,.13),()=>{
+ at(x,y,()=>{glow(c+'70',18,()=>box(-61,-61,122,122,32,K,c,4));landmark(i,c)},0,z)
+ if(!noLabel){
+ let l=names[i],w=[207,113,113,186][i],xx=i==0?129:x
+ let yy=y+100
+ box(xx-w/2,yy-25,w,50,14,i===lit?Y:K,i===lit?Y:'#56647A',2)
+ txt(l,xx,yy+1,i===0?31:36,i===lit?K:c,tc,'center',700,.4)
+ }
+ })
+ }
+}
+function activeMap(q){
+ let lit=q<4?0:q<8.5?1:q<12.25?2:3,when=[0,4,8.5,12.25][lit],a=cl(q-when)
+ let peak=lit===3?ease(a/.3):Math.sin(P*a)**.65
+ map({len:walk(q),ang:P/2*(ease((q-4.26)/.49)-ease((q-8.76)/.49)),lit,peak,tip:q<12.25})
+ if(q>=12.25){let [x,y]=points[3];ring(x,y,51.25,57);rays(x,y,51.31,45,Y);dot(x,y,30,Y);line([x-13,y,x-4,y+10,x+14,y-12],B,7)}
+ else if(lit==1||lit==2)ring(...points[lit],39+when,49)
+}
+const chapters=[
+ [0,'出了捷運站','到底往哪走？','AI 地圖動畫'],
+ [4.45,'用 AI 做一支','15 秒帶路動畫','AI 地圖動畫'],
+ [7.95,'先畫一張簡圖','標出 4 個點','01   標地點'],
+ [15.82,'把簡圖交給','會寫程式的 AI','02   寫提示詞'],
+ [19.72,'提示詞這樣寫','只讓黃線移動','02   寫提示詞'],
+ [24.92,'每個轉彎','停 1 秒看地標','02   寫提示詞'],
+ [30.3,'照著實際路線','核對左右轉','03   檢查路線'],
+ [34.16,'開啟網頁預覽','手機錄下畫面','03   錄製畫面'],
+ [36.94,'兩個轉彎','跟我走一遍','15 秒示範'],
+ [39,'捷運 2 號出口','往前直走','虛構路線示範'],
+ [43,'看到超商','往右轉','虛構路線示範'],
+ [47.5,'走到公園','往左轉','虛構路線示範'],
+ [51.25,'抵達目的地','接待中心','虛構路線示範']]
+function header(i){
+ let rad=g.createRadialGradient(540,896,0,540,896,886+58*Math.sin(t*1.95));rad.addColorStop(0,'#393627');rad.addColorStop(.64,'#11151C');rad.addColorStop(1,'#07090E');g.fillStyle=rad;g.fillRect(0,0,1080,1920)
+ for(let i=0;i<36;i++){line([0,i*54,1080,i*54],W+'0B',1.5);if(i<20)line([i*54,0,i*54,1920],W+'0B',1.5)}
+ for(let i=0;i<3;i++)line([96+i*15,164,107+i*15,134],i==2?W:Y,7)
+ txt('NICK AI LAB',164,150,34,W,'Arial','left',800)
+ txt(chapters[i][3],975,148,34,Y,tc,'right')
+ let d=t<39?[0,7.95,15.82,30.3,39]:[39,43,47.5,51.25,54]
+ for(let j=0;j<4;j++){
+ let x=95+224*j
+ box(x,196,212,5,2,C+'40');if(t>d[j])box(x,196,212*cl((t-d[j])/(d[j+1]-d[j])),5,2,Y)
+ }
+ let [s,a,b]=chapters[i],end=chapters[i+1]?.[0]||56
+ alpha(1-E(end-.15,.15),()=>{
+ let amp=i==9?1:E(s,.2)
+ alpha(amp,()=>txt(a,540,286+18*(1-amp),70,W,tc,'center',700,1.4))
+ let tt=i==9?38.5:s+.09
+ alpha(E(tt,.13),()=>at(540,399,()=>glow(Y+'62',24,()=>txt(b,0,0,98,Y,tc,'center',700,2.8)),0,pop(tt,.62)))
+ })
+}
+function frame(q){
+ t=39+q;g.lineCap=g.lineJoin="round";let i=chapters.length-1;while(i>0 && t<chapters[i][0])i--;header(i);
+ at(100,495,()=>activeMap(q))
+ for(let j=0;j<4;j++){let x=270+j*180;dot(x,1392,11,j<=i-9?Y:M);if(j!=3)line([x+19,1392,x+161,1392],j<i-9?Y:M,4)}
+ txt(['從捷運 2 號出口，往前直走','看到超商，右轉','走到公園，左轉','前面這棟，就是接待中心'][i-9],540,1487,54,W,tc,'center',700,1)
+ line([360,1585,720,1585],C+'55',2);txt('尼克的AI生活實驗室',540,1640,35,C)
+}
+
+const el=id=>document.getElementById(id);let q=0,running=false,baseTime,request
+function show(){frame(q);el('time').textContent=String(Math.floor(q)).padStart(2,'0')+' / 15'}
+function stop(){running=false;cancelAnimationFrame(request);el('play').textContent=q>=15?'再看一次':q?'繼續':'播放'}
+function loop(ms){if(!running)return;q=Math.max(0,Math.min(15,(ms-baseTime)/1000));show();if(q<15)request=requestAnimationFrame(loop);else stop()}
+function start(){if(q>=15)q=0;running=true;el('play').textContent='暫停';baseTime=performance.now()-1000*q;request=requestAnimationFrame(loop)}
+el('play').onclick=()=>running?stop():start()
+el('again').onclick=()=>{stop();q=0;start()}
+el('copy').onclick=async()=>{const f=el('text');try{await navigator.clipboard.writeText(f.value);el('msg').textContent='已複製，可以貼到對話裡。'}catch(e){f.focus();f.select();f.setSelectionRange(0,f.value.length);el('msg').textContent='已選取全文，請按複製。'}}
+el('pic').onclick=()=>{let old=g,img=makeBase();g=img.getContext('2d');g.scale(1.5,1.5);g.lineJoin=g.lineCap='round';map({len:975,tip:false});for(let [x,y,r] of [[234,575,0],[442,426,Math.PI/2],[638,233,0]])arrow(x,y,r,Y,1.32);g=old;let a=document.createElement('a');a.download='Nick-Route.png';a.href=img.toDataURL();el('saved').src=a.href;el('saved').hidden=false;el('msg').textContent='若未自動下載，請長按下圖儲存。';a.click()}
+show()
+</script></html>
